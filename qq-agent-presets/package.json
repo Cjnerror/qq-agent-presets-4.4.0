@@ -1,0 +1,81 @@
+{
+  "name": "qq-agent-presets",
+  "displayName": "QQ 小鲸鱼（QQ 聊天预设 · 六分区控制面板）",
+  "version": "4.4.0",
+  "description": "QQ 小号接入 DeepSeek Harness：两代聊天 preset + 六分区控制面板。支持聊天、小窝相册/账本/备份、表情语音、电脑操作、AI 出图；仅主人私聊可改。",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tool-contract.test.mjs",
+    "check:dsh": "node scripts/check-dsh-compat.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./mode": "./mode.js",
+    "./client": "./client.js",
+    "./pc-operator.mjs": "./pc-operator.mjs",
+    "./home-paths.mjs": "./home-paths.mjs",
+    "./spend-ledger.mjs": "./spend-ledger.mjs",
+    "./dsh-compat.mjs": "./dsh-compat.mjs",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./qq-tool-restrict.mjs": "./qq-tool-restrict.mjs",
+    "./qq-self-key.mjs": "./qq-self-key.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "DSH-COMPAT.md",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md",
+    "client.js",
+    "icon.svg",
+    "index.js",
+    "locale/*.json",
+    "mode.js",
+    "home-paths.mjs",
+    "spend-ledger.mjs",
+    "dsh-compat.mjs",
+    "package.json",
+    "pc-operator.mjs",
+    "presets/*.patch.yml",
+    "qq-mode.patch.yml",
+    "qq-panel.patch.yml",
+    "qq-self-key.mjs",
+    "qq-tool-restrict.mjs",
+    "scripts/quiet-lid.ps1",
+    "scripts/check-dsh-compat.mjs",
+    "scripts/tts-kokoro.cjs",
+    "scripts/tts-sapi.ps1"
+  ],
+  "icon": "./icon.svg",
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-rc.5 <1.0.0-0"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./qq-panel.patch.yml",
+        "./qq-mode.patch.yml",
+        "./presets/qq-chat.patch.yml",
+        "./presets/qq-chat-v2.patch.yml"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "slots"
+      ],
+      "external": [
+        "react"
+      ]
+    }
+  }
+}
